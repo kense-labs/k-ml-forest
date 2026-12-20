@@ -1,0 +1,8 @@
+{
+  "scope": "随机森林多树加权投票聚合器，校验类别范围与正权重，输出获胜类别与置信度（确定性破平）。",
+  "domain": "树数量、类别数与非法投票类别组合共 24 组状态，保证置信度位于 [1/K, 1]。",
+  "mutant": [
+    "    if preds[i] < 0 || preds[i] >= num_classes || weights[i] <= 0.0 {",
+    "    if preds[i] < 0 || preds[i] > num_classes || weights[i] <= 0.0 {"
+  ]
+}
