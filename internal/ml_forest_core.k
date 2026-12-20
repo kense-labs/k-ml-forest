@@ -1,4 +1,4 @@
-namespace core;
+namespace ml_forest_core;
 
 import std;
 

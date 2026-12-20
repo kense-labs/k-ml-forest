@@ -1,7 +1,7 @@
 namespace ml_forest;
 
 import std;
-import .internal.core;
+import .internal.ml_forest_core;
 
 struct VoteResult {
     ok:         bool = false,
@@ -31,6 +31,6 @@ fn vote(preds: const i64[:], weights: const f64[:], num_classes: i64) -> VoteRes
         totals[preds[i]] += weights[i];
         wsum += weights[i];
     }
-    let win = core::argmax_f64(totals[..], num_classes);
+    let win = ml_forest_core::argmax_f64(totals[..], num_classes);
     return VoteResult { ok: true, rc: 0, winner: win, confidence: totals[win] / wsum, trees: t };
 }
