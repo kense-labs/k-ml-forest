@@ -13,5 +13,10 @@ fn main() {
     let bad = ml_forest::vote(bad_p[..], bad_w[..], 3);
     assert(!bad.ok && bad.rc == 2);
     assert(ml_forest::forest_diagnostic(bad.rc) == "out-of-range class prediction or non-positive weight");
+
+    let b1 = ml_forest::vote(p[..], w[..], 1);
+    assert(!b1.ok && b1.rc == 1);
+    assert(ml_forest::forest_diagnostic(0) == "ok");
+    assert(ml_forest::forest_diagnostic(1) == "invalid tree count or class count");
     print("E2E OK");
 }
