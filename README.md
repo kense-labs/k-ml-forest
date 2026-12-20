@@ -1,6 +1,6 @@
 # k-ml-forest
 
-K1688 · 随机森林 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1688 · 随机森林 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 随机森林多树加权投票聚合器，校验类别范围与正权重，输出获胜类别与置信度（确定性破平）。
 
@@ -11,7 +11,7 @@ K1688 · 随机森林 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ml_forest;`：
 
 ```sh
-k add kense-labs/k-ml-forest --version "^0.1.0"
+k add kense-labs/k-ml-forest --version "^0.1.1"
 k lock
 k audit
 ```
