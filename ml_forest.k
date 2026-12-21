@@ -11,13 +11,13 @@ struct VoteResult {
     trees:      i64  = 0,
 }
 
-fn forest_diagnostic(rc: i64) -> const u8[:] {
+inline fn forest_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid tree count or class count"; }
     return "out-of-range class prediction or non-positive weight";
 }
 
-fn vote(preds: const i64[:], weights: const f64[:], num_classes: i64) -> VoteResult {
+inline fn vote(preds: const i64[:], weights: const f64[:], num_classes: i64) -> VoteResult {
     let t = preds.len;
     if t < 1 || weights.len != t || num_classes < 2 || num_classes > 8 {
         return VoteResult { ok: false, rc: 1, .. };
@@ -28,7 +28,7 @@ fn vote(preds: const i64[:], weights: const f64[:], num_classes: i64) -> VoteRes
         if preds[i] < 0 || preds[i] >= num_classes || weights[i] <= 0.0 {
             return VoteResult { ok: false, rc: 2, .. };
         }
-        totals[preds[i]] += weights[i];
+        totals[preds[i] & 7] += weights[i];
         wsum += weights[i];
     }
     let win = ml_forest_core::argmax_f64(totals[..], num_classes);
